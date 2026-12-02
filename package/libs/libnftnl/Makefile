@@ -44,6 +44,7 @@ define Package/libnftnl/description
 endef
 
 TARGET_CFLAGS += $(FPIC)
+TARGET_CFLAGS += -Wno-error=incompatible-pointer-types
 
 CONFIGURE_ARGS += \
 	--enable-static \

@@ -11,7 +11,8 @@ define KernelPackage/lib-crc-ccitt
   SUBMENU:=$(LIB_MENU)
   TITLE:=CRC-CCITT support
   KCONFIG:=CONFIG_CRC_CCITT
-  FILES:=$(LINUX_DIR)/lib/crc/crc-ccitt.ko
+  FILES:=$(LINUX_DIR)/lib/crc-ccitt.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/crc/crc-ccitt.ko@ge7.3
   AUTOLOAD:=$(call AutoProbe,crc-ccitt)
 endef
 
@@ -26,7 +27,8 @@ define KernelPackage/lib-crc-itu-t
   SUBMENU:=$(LIB_MENU)
   TITLE:=CRC ITU-T V.41 support
   KCONFIG:=CONFIG_CRC_ITU_T
-  FILES:=$(LINUX_DIR)/lib/crc/crc-itu-t.ko
+  FILES:=$(LINUX_DIR)/lib/crc-itu-t.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/crc/crc-itu-t.ko@ge7.3
   AUTOLOAD:=$(call AutoProbe,crc-itu-t)
 endef
 
@@ -41,7 +43,8 @@ define KernelPackage/lib-crc7
   SUBMENU:=$(LIB_MENU)
   TITLE:=CRC7 support
   KCONFIG:=CONFIG_CRC7
-  FILES:=$(LINUX_DIR)/lib/crc/crc7.ko
+  FILES:=$(LINUX_DIR)/lib/crc7.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/crc/crc7.ko@ge7.3
   AUTOLOAD:=$(call AutoProbe,crc7)
 endef
 
@@ -56,7 +59,8 @@ define KernelPackage/lib-crc8
   SUBMENU:=$(LIB_MENU)
   TITLE:=CRC8 support
   KCONFIG:=CONFIG_CRC8
-  FILES:=$(LINUX_DIR)/lib/crc/crc8.ko
+  FILES:=$(LINUX_DIR)/lib/crc8.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/crc/crc8.ko@ge7.3
   AUTOLOAD:=$(call AutoProbe,crc8)
 endef
 
@@ -71,7 +75,8 @@ define KernelPackage/lib-crc16
   SUBMENU:=$(LIB_MENU)
   TITLE:=CRC16 support
   KCONFIG:=CONFIG_CRC16
-  FILES:=$(LINUX_DIR)/lib/crc/crc16.ko
+  FILES:=$(LINUX_DIR)/lib/crc16.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/crc/crc16.ko@ge7.3
   AUTOLOAD:=$(call AutoLoad,20,crc16,1)
 endef
 
@@ -218,7 +223,8 @@ define KernelPackage/lib-raid6
   TITLE:=RAID6 algorithm support
   HIDDEN:=1
   KCONFIG:=CONFIG_RAID6_PQ
-  FILES:=$(LINUX_DIR)/lib/raid6/raid6_pq.ko
+  FILES:=$(LINUX_DIR)/lib/raid6/raid6_pq.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/raid/raid6/raid6_pq.ko@ge7.3
   AUTOLOAD:=$(call AutoProbe,raid6_pq)
 endef
 
@@ -236,11 +242,13 @@ define KernelPackage/lib-xor
   KCONFIG:=CONFIG_XOR_BLOCKS
 ifneq ($(wildcard $(LINUX_DIR)/arch/$(LINUX_KARCH)/lib/xor-neon.ko),)
   FILES:= \
-    $(LINUX_DIR)/crypto/xor.ko \
+    $(LINUX_DIR)/crypto/xor.ko@lt7.3 \
+    	$(LINUX_DIR)/lib/raid/xor/xor.ko@ge7.3 \
     $(LINUX_DIR)/arch/$(LINUX_KARCH)/lib/xor-neon.ko
   AUTOLOAD:=$(call AutoProbe,xor-neon xor)
 else
-  FILES:=$(LINUX_DIR)/crypto/xor.ko
+  FILES:=$(LINUX_DIR)/crypto/xor.ko@lt7.3 \
+  	$(LINUX_DIR)/lib/raid/xor/xor.ko@ge7.3
   AUTOLOAD:=$(call AutoProbe,xor)
 endif
 endef

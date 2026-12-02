@@ -198,3 +198,6 @@ $(eval $(call BuildPackage,atm-diagnostics))
 $(eval $(call BuildPackage,br2684ctl))
 $(foreach t,$(ATM_DEBUG_BINS),$(eval $(call BuildAtmPlugin,atm-$(t),$(t),bin)))
 $(foreach t,$(ATM_DEBUG_SBINS),$(eval $(call BuildAtmPlugin,atm-$(t),$(t),sbin)))
+
+# 7.3 移除 include/uapi/linux/atmsvc.h，用包内 compat 目录补回
+TARGET_CFLAGS += -I$(TOPDIR)/package/network/utils/linux-atm/compat
